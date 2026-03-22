@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../components/Admin.dart';
+import 'Admin.dart';
 
 void main() {
   runApp(const TimerApp());
