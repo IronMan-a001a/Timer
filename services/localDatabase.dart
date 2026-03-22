@@ -140,11 +140,6 @@ List<User> _getAllUsers(List<Map<String, dynamic>> data) {
   return data.map((e) => User.fromJson(e)).toList();
 }
 
-void _saveAllUsers(List<User> users, List<Map<String, dynamic>> data) async {
-  final prefs = await _getPrefs();
-  await prefs.setString(usersKey, jsonEncode(data));
-}
-
 Future<Map<String, dynamic>> registerUser(
   String username,
   String password,
@@ -247,7 +242,6 @@ Future<Map<String, dynamic>> addEvent(
   final prefs = await _getPrefs();
   
   final eventsData = jsonDecode(prefs.getString(eventsKey) ?? '[]') as List;
-  final events = _getAllEvents(eventsData.cast<Map<String, dynamic>>());
   
   final eventId = 'event_${DateTime.now().millisecondsSinceEpoch}_${_randomString(9)}';
   final newEvent = Event(

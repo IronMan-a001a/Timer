@@ -34,7 +34,7 @@ class UserStats {
 }
 
 class Admin extends StatefulWidget {
-  const Admin({Key? key}) : super(key: key);
+  const Admin({super.key});
 
   @override
   State<Admin> createState() => _AdminState();
@@ -262,7 +262,7 @@ class _AdminState extends State<Admin> {
           '当前在线',
           '${loggedInUsers.length}',
           Colors.green[600]!,
-          Icons.person_check,
+          Icons.check_circle,
           Colors.green[600]!,
         ),
         _buildStatCard(
@@ -332,8 +332,8 @@ class _AdminState extends State<Admin> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListTile(
-            title: const Row(
+          const ListTile(
+            title: Row(
               children: [
                 Icon(Icons.storage, size: 20),
                 SizedBox(width: 8),
@@ -343,7 +343,7 @@ class _AdminState extends State<Admin> {
                 ),
               ],
             ),
-            subtitle: const Text('查看所有注册用户及其状态'),
+            subtitle: Text('查看所有注册用户及其状态'),
           ),
           const Divider(),
           Padding(
@@ -468,9 +468,9 @@ class _AdminState extends State<Admin> {
                                 Text('${event.date} ${event.time}'),
                               ],
                             ),
-                            if (event.description.isNotEmpty) ...[
+                            if (event.description != null && event.description!.isNotEmpty) ...[
                               const SizedBox(height: 4),
-                              Text(event.description),
+                              Text(event.description!),
                             ],
                             if (event.reminderMinutes != null) ...[
                               const SizedBox(height: 4),
@@ -570,12 +570,12 @@ class UserList extends StatelessWidget {
   final String Function(int) formatDateTime;
 
   const UserList({
-    Key? key,
+    super.key,
     required this.users,
     required this.onViewEvents,
     required this.formatTime,
     required this.formatDateTime,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

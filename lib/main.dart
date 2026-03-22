@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'components/Admin.dart';
+import '../components/Admin.dart';
 
 void main() {
   runApp(const TimerApp());
 }
 
 class TimerApp extends StatelessWidget {
-  const TimerApp({Key? key}) : super(key: key);
+  const TimerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
