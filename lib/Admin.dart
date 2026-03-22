@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../services/localDatabase.dart';
+import 'services/localDatabase.dart';
 
 class UserStats {
   final String username;
