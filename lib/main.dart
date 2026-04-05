@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'Admin.dart';
+import 'login.dart';
+import 'sign_up.dart';
+import 'welcome.dart';
+import 'schedule_app.dart';
+import 'AdminPage.dart';
 
 void main() {
   runApp(const TimerApp());
@@ -11,7 +15,7 @@ class TimerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '日程提示软件',
+      title: 'Timer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -20,7 +24,14 @@ class TimerApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const Admin(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const Login(),
+        '/signup': (context) => const SignUp(),
+        '/welcome': (context) => const Welcome(),
+        '/app': (context) => const ScheduleApp(),
+        '/admin': (context) => const AdminPage(),
+      },
     );
   }
 }
