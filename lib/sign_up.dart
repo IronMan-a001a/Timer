@@ -35,7 +35,10 @@ class _SignUpState extends State<SignUp> {
     final password = _passwordController.text;
     final confirmPassword = _confirmPasswordController.text;
 
-    if (username.isEmpty || email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
+    if (username.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty ||
+        confirmPassword.isEmpty) {
       setState(() {
         _errorMessage = '请填写所有字段';
       });
@@ -60,7 +63,7 @@ class _SignUpState extends State<SignUp> {
 
     if (result['success'] != true) {
       setState(() {
-        _errorMessage = result['message'] ?? '注册失败';
+        _errorMessage = result['message'] ?? 'You';
       });
       return;
     }
@@ -131,14 +134,6 @@ class _SignUpState extends State<SignUp> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '注册以开始使用程序',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[600],
-                    ),
-                  ),
                   const SizedBox(height: 32),
                   if (_errorMessage.isNotEmpty)
                     Container(
@@ -203,7 +198,7 @@ class _SignUpState extends State<SignUp> {
                         elevation: 4,
                       ),
                       child: const Text(
-                        '注册',
+                        'Sign Up',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
