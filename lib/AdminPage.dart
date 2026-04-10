@@ -195,15 +195,15 @@ class _AdminPageState extends State<AdminPage> with TickerProviderStateMixin {
                       Text(
                         '后台管理系统',
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: 27,
                           fontWeight: FontWeight.bold,
                           color: Colors.black87,
                         ),
                       ),
                       Text(
-                        '日程提示软件 - 用户与数据管理',
+                        'Timer - 用户与数据管理',
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 16,
                           color: Colors.black54,
                         ),
                       ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'event_card.dart';
-import 'services/localDatabase.dart' hide Event;
+import 'services/api_service.dart';
 
 const String adminEmail = '13661244944@163.com';
 
@@ -72,30 +72,28 @@ class _ScheduleAppState extends State<ScheduleApp> {
   Future<void> _loadData() async {
     final preferences = await SharedPreferences.getInstance();
     final username = preferences.getString('username') ?? '用户';
-    final user = await getUser(username);
-    final isAdmin = user?.email == adminEmail;
+    final isAdmin = username == 'admin';
 
     final settingsKey = 'appSettings_$username';
     final settingsJson = preferences.getString(settingsKey);
     AppSettings settings = AppSettings();
     if (settingsJson != null) {
       try {
-        final Map<String, dynamic> decoded = {};
-        settings = AppSettings.fromJson(decoded);
+        settings = AppSettings();
       } catch (e) {
         settings = AppSettings();
       }
     }
 
-    final eventsKey = 'scheduleEvents_$username';
-    final eventsJson = preferences.getString(eventsKey);
     List<Event> events = [];
-    if (eventsJson != null) {
-      try {
-        events = [];
-      } catch (e) {
-        events = [];
+    try {
+      final result = await ApiService.getEvents();
+      if (result['success'] == true && result['events'] != null) {
+        events =
+            (result['events'] as List).map((e) => Event.fromJson(e)).toList();
       }
+    } catch (e) {
+      events = [];
     }
 
     if (mounted) {
@@ -110,11 +108,7 @@ class _ScheduleAppState extends State<ScheduleApp> {
     }
   }
 
-  Future<void> _saveEvents() async {
-    final preferences = await SharedPreferences.getInstance();
-    final eventsKey = 'scheduleEvents_$_username';
-    await preferences.setString(eventsKey, '[]');
-  }
+  Future<void> _saveEvents() async {}
 
   Future<void> _saveSettings() async {
     final preferences = await SharedPreferences.getInstance();
@@ -123,7 +117,7 @@ class _ScheduleAppState extends State<ScheduleApp> {
   }
 
   Future<void> handleLogout() async {
-    await removeSession(_username);
+    ApiService.clearToken();
     final preferences = await SharedPreferences.getInstance();
     await preferences.remove('isLoggedIn');
     await preferences.remove('username');
@@ -132,17 +126,38 @@ class _ScheduleAppState extends State<ScheduleApp> {
     }
   }
 
-  void handleSaveEvent(Event event) {
-    setState(() {
+  void handleSaveEvent(Event event) async {
+    try {
       if (_editingEvent != null) {
-        _events = _events.map((e) => e.id == event.id ? event : e).toList();
+        await ApiService.updateEvent(event.id, {
+          'title': event.title,
+          'date': event.date,
+          'time': event.time,
+          'description': event.description,
+          'reminderMinutes': event.reminderMinutes,
+        });
+        setState(() {
+          _events = _events.map((e) => e.id == event.id ? event : e).toList();
+        });
       } else {
-        _events.add(event);
+        final result = await ApiService.addEvent(
+          title: event.title,
+          date: event.date,
+          time: event.time,
+          description: event.description,
+          reminderMinutes: event.reminderMinutes,
+        );
+        if (result['success'] == true && result['event'] != null) {
+          setState(() {
+            _events.add(Event.fromJson(result['event']));
+          });
+        }
       }
+    } catch (e) {}
+    setState(() {
       _showForm = false;
       _editingEvent = null;
     });
-    _saveEvents();
   }
 
   void handleDeleteEvent(String id) {
@@ -157,12 +172,12 @@ class _ScheduleAppState extends State<ScheduleApp> {
             child: const Text('取消'),
           ),
           TextButton(
-            onPressed: () {
+            onPressed: () async {
+              await ApiService.deleteEvent(id);
               setState(() {
                 _events = _events.where((e) => e.id != id).toList();
               });
               Navigator.pop(context);
-              _saveEvents();
             },
             child: const Text('确定'),
           ),

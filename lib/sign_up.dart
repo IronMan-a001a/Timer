@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'services/localDatabase.dart';
+import 'services/api_service.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -15,6 +15,7 @@ class _SignUpState extends State<SignUp> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   String _errorMessage = '';
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -28,6 +29,7 @@ class _SignUpState extends State<SignUp> {
   Future<void> handleSubmit() async {
     setState(() {
       _errorMessage = '';
+      _isLoading = true;
     });
 
     final username = _usernameController.text.trim();
@@ -41,34 +43,41 @@ class _SignUpState extends State<SignUp> {
         confirmPassword.isEmpty) {
       setState(() {
         _errorMessage = '请填写所有字段';
+        _isLoading = false;
       });
       return;
     }
 
-    if (password.length < 4) {
+    if (password.length < 6) {
       setState(() {
-        _errorMessage = '通行码至少需要4个字符';
+        _errorMessage = '密码至少需要6个字符';
+        _isLoading = false;
       });
       return;
     }
 
     if (password != confirmPassword) {
       setState(() {
-        _errorMessage = '两次输入的通行码不一致';
+        _errorMessage = '两次输入的密码不一致';
+        _isLoading = false;
       });
       return;
     }
 
-    final result = await registerUser(username, password, email);
+    final result = await ApiService.register(username, password, email);
+
+    setState(() {
+      _isLoading = false;
+    });
 
     if (result['success'] != true) {
       setState(() {
-        _errorMessage = result['message'] ?? 'You';
+        _errorMessage = result['message'] ?? '注册失败';
       });
       return;
     }
 
-    await loginUser(username, password);
+    await ApiService.login(username, password);
 
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString('isLoggedIn', 'true');
@@ -161,17 +170,9 @@ class _SignUpState extends State<SignUp> {
                   ),
                   const SizedBox(height: 16),
                   _buildTextField(
-                    controller: _emailController,
-                    label: '邮箱',
-                    hint: '输入邮箱地址',
-                    icon: Icons.email,
-                    keyboardType: TextInputType.emailAddress,
-                  ),
-                  const SizedBox(height: 16),
-                  _buildTextField(
                     controller: _passwordController,
                     label: '密码',
-                    hint: '输入密码（至少4个字符）',
+                    hint: '输入密码（至少6个字符）',
                     icon: Icons.lock,
                     obscureText: true,
                   ),
@@ -188,7 +189,7 @@ class _SignUpState extends State<SignUp> {
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: handleSubmit,
+                      onPressed: _isLoading ? null : handleSubmit,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue[600],
                         foregroundColor: Colors.white,
@@ -197,13 +198,23 @@ class _SignUpState extends State<SignUp> {
                         ),
                         elevation: 4,
                       ),
-                      child: const Text(
-                        'Sign Up',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor:
+                                    AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                          : const Text(
+                              '注册',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                     ),
                   ),
                   const SizedBox(height: 24),

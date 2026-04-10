@@ -1,5 +1,6 @@
 allprojects {
     repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/primary-group-io-flutter") }
         maven { url = uri("https://maven.aliyun.com/repository/google") }
         maven { url = uri("https://maven.aliyun.com/repository/central") }
         maven { url = uri("https://maven.aliyun.com/repository/public") }

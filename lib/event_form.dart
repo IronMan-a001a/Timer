@@ -34,7 +34,8 @@ class _EventFormState extends State<EventForm> {
       _dateController.text = widget.event!.date;
       _timeController.text = widget.event!.time;
       _descriptionController.text = widget.event!.description ?? '';
-      _reminderMinutes = widget.event!.reminderMinutes?.toString() ?? widget.defaultReminderMinutes;
+      _reminderMinutes = widget.event!.reminderMinutes?.toString() ??
+          widget.defaultReminderMinutes;
     } else {
       _reminderMinutes = widget.defaultReminderMinutes;
     }
@@ -57,12 +58,18 @@ class _EventFormState extends State<EventForm> {
     }
 
     final event = Event(
+      createdAt:
+          widget.event?.createdAt ?? DateTime.now().millisecondsSinceEpoch,
+      username: '', // 添加必需的 username 参数
       id: widget.event?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
       title: _titleController.text,
       date: _dateController.text,
       time: _timeController.text,
-      description: _descriptionController.text.isNotEmpty ? _descriptionController.text : null,
-      reminderMinutes: _reminderMinutes.isNotEmpty ? int.tryParse(_reminderMinutes) : null,
+      description: _descriptionController.text.isNotEmpty
+          ? _descriptionController.text
+          : null,
+      reminderMinutes:
+          _reminderMinutes.isNotEmpty ? int.tryParse(_reminderMinutes) : null,
     );
 
     widget.onSave(event);
@@ -184,8 +191,10 @@ class _EventFormState extends State<EventForm> {
                             context: context,
                             initialTime: widget.event != null
                                 ? TimeOfDay(
-                                    hour: int.parse(widget.event!.time.split(':')[0]),
-                                    minute: int.parse(widget.event!.time.split(':')[1]),
+                                    hour: int.parse(
+                                        widget.event!.time.split(':')[0]),
+                                    minute: int.parse(
+                                        widget.event!.time.split(':')[1]),
                                   )
                                 : TimeOfDay.now(),
                           );
@@ -267,7 +276,8 @@ class _EventFormState extends State<EventForm> {
                             child: OutlinedButton(
                               onPressed: widget.onCancel,
                               style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -282,7 +292,8 @@ class _EventFormState extends State<EventForm> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.blue[600],
                                 foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),

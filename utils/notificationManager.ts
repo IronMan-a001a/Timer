@@ -98,7 +98,7 @@ export function showNotification(title: string, body: string, eventId: string) {
       badge: '/favicon.ico',
       tag: eventId,
       requireInteraction: true, // 需要用户交互才能关闭
-      vibrate: [200, 100, 200], // 震动模式（如果设备支持）
+      // renotify: true, // 允许重新通知 - 注释掉，因为该属性不在 NotificationOptions 类型中
     });
 
     notification.onclick = () => {

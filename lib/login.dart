@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'services/localDatabase.dart';
+import 'services/api_service.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -14,6 +14,7 @@ class _LoginState extends State<Login> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   String _errorMessage = '';
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -25,6 +26,7 @@ class _LoginState extends State<Login> {
   Future<void> handleSubmit() async {
     setState(() {
       _errorMessage = '';
+      _isLoading = true;
     });
 
     final username = _usernameController.text.trim();
@@ -32,19 +34,25 @@ class _LoginState extends State<Login> {
 
     if (username.isEmpty || password.isEmpty) {
       setState(() {
-        _errorMessage = '请输入名字和通行码';
+        _errorMessage = '请输入用户名和密码';
+        _isLoading = false;
       });
       return;
     }
 
     if (password.length < 6) {
       setState(() {
-        _errorMessage = '通行码至少需要6个字符';
+        _errorMessage = '密码至少需要6个字符';
+        _isLoading = false;
       });
       return;
     }
 
-    final result = await loginUser(username, password);
+    final result = await ApiService.login(username, password);
+
+    setState(() {
+      _isLoading = false;
+    });
 
     if (result['success'] != true) {
       setState(() {
@@ -225,7 +233,7 @@ class _LoginState extends State<Login> {
                       width: double.infinity,
                       height: 50,
                       child: ElevatedButton(
-                        onPressed: handleSubmit,
+                        onPressed: _isLoading ? null : handleSubmit,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.blue[600],
                           foregroundColor: Colors.white,
@@ -234,13 +242,23 @@ class _LoginState extends State<Login> {
                           ),
                           elevation: 4,
                         ),
-                        child: const Text(
-                          '登录',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        child: _isLoading
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white),
+                                ),
+                              )
+                            : const Text(
+                                '登录',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                       ),
                     ),
                     const SizedBox(height: 24),

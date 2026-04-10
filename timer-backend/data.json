@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "test",
+      "password": "$2a$10$LyQc2IfF2Lz89PJOhtDMYuXAFbATQE80ui6VR7c.XzFs3LwnoP9KW",
+      "email": "test@example.com",
+      "createdAt": 1775564161704
+    }
+  ],
+  "events": []
+}

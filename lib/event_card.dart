@@ -2,40 +2,48 @@ import 'package:flutter/material.dart';
 
 class Event {
   final String id;
+  final String username;
   final String title;
   final String date;
   final String time;
   final String? description;
   final int? reminderMinutes;
+  final int createdAt;
 
   Event({
     required this.id,
+    required this.username,
     required this.title,
     required this.date,
     required this.time,
     this.description,
     this.reminderMinutes,
+    required this.createdAt,
   });
 
   factory Event.fromJson(Map<String, dynamic> json) {
     return Event(
       id: json['id'] ?? '',
+      username: json['username'] ?? '',
       title: json['title'] ?? '',
       date: json['date'] ?? '',
       time: json['time'] ?? '',
       description: json['description'],
       reminderMinutes: json['reminderMinutes'],
+      createdAt: json['createdAt'] ?? 0,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'username': username,
       'title': title,
       'date': date,
       'time': time,
       'description': description,
       'reminderMinutes': reminderMinutes,
+      'createdAt': createdAt,
     };
   }
 }
