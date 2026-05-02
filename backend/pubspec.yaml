@@ -1,0 +1,20 @@
+name: timer_backend
+description: Timer app backend API server with SQLite
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  shelf: ^1.4.1
+  shelf_router: ^1.1.4
+  sqlite3: ^2.3.3
+  crypto: ^3.0.3
+  uuid: ^4.3.3
+
+dev_dependencies:
+  http: ^1.2.0
+
+flutter:
+  uses-material-design: true
