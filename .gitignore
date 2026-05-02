@@ -1,0 +1,7 @@
+lib/
+.dart_tool/
+.packages
+.pub-cache/
+.dart/
+build/
+pubspec.lock
