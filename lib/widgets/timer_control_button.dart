@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class TimerControlButton extends StatelessWidget {
   final IconData icon;
@@ -17,28 +17,28 @@ class TimerControlButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isPrimary) {
-      return ElevatedButton.icon(
+      return CupertinoButton.filled(
         onPressed: onPressed,
-        icon: Icon(icon),
-        label: Text(label),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 32,
-            vertical: 16,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon),
+            const SizedBox(width: 8),
+            Text(label),
+          ],
         ),
       );
     }
 
-    return OutlinedButton.icon(
+    return CupertinoButton(
       onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 32,
-          vertical: 16,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon),
+          const SizedBox(width: 8),
+          Text(label),
+        ],
       ),
     );
   }

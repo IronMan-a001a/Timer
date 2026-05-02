@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class TimerDisplay extends StatelessWidget {
   final String formattedTime;
@@ -14,10 +14,10 @@ class TimerDisplay extends StatelessWidget {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.grey[100],
+        color: CupertinoColors.systemGrey6,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: CupertinoColors.systemGrey.withOpacity(0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -28,7 +28,8 @@ class TimerDisplay extends StatelessWidget {
         style: const TextStyle(
           fontSize: 56,
           fontWeight: FontWeight.bold,
-          fontFamily: 'monospace',
+          fontFamily: 'SF Mono',
+          letterSpacing: 2,
         ),
       ),
     );

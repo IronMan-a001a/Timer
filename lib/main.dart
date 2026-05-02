@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'services/timer_service.dart';
@@ -22,14 +22,14 @@ class TimerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => TimerService(),
-      child: MaterialApp(
+      child: const CupertinoApp(
         title: 'Timer',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-          useMaterial3: true,
+        theme: CupertinoThemeData(
+          primaryColor: CupertinoColors.systemBlue,
+          brightness: Brightness.light,
         ),
-        home: const AuthWrapper(),
+        home: AuthWrapper(),
       ),
     );
   }
@@ -65,9 +65,9 @@ class _AuthWrapperState extends State<AuthWrapper> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
+      return const CupertinoPageScaffold(
+        child: Center(
+          child: CupertinoActivityIndicator(),
         ),
       );
     }
